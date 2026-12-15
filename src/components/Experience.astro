@@ -4,19 +4,21 @@ const experiences = [
     title: 'QA Manual & Automation Engineer',
     company: 'BOZ IT Staffing',
     client: 'Intermex Wire Transfer',
-    period: 'April 2024 – Present',
-    tag: 'Fintech · LATAM Remittances',
+    period: 'April 2024 – Present · 2+ years',
+    tag: 'Fintech · International Remittances',
+    context:
+      'Leading fintech for money transfers to Latin America, the Caribbean, and Africa, with 100,000+ agent locations and 4.5 million customers.',
     bullets: [
+      'Functional and regression testing of REST APIs with Postman',
       'End-to-end web automation for transfer and onboarding flows (Playwright + TypeScript)',
-      'REST API functional and regression testing (Postman)',
-      'CI/CD pipeline creation, maintenance, and review (Azure DevOps)',
-      'Performance and load testing (k6)',
-      'Database queries and validations (SQL Server / SSMS)',
-      'Test Case and Test Plan management (Azure DevOps Boards & Test Plans)',
-      'Mobile testing with Appium Inspector on native apps',
-      'Cross-browser and cross-device cloud testing (LambdaTest)',
+      'Creation, maintenance, and review of CI/CD pipelines in Azure DevOps',
+      'Performance and load testing with k6',
+      'Database queries and validations in SQL Server (SSMS)',
+      'Test cases and test plans in Azure DevOps (Boards and Test Plans)',
+      'Functional demo videos created with AI tools for stakeholder communication',
       'API Testing trainer and mentor for the QA team (certified — BOZ IT Staffing)',
-      'Creation of functional demo videos using AI tools for stakeholder communication',
+      'Mobile testing with Appium Inspector on native apps',
+      'Cross-browser and cross-device cloud testing with LambdaTest',
     ],
   },
   {
@@ -25,11 +27,12 @@ const experiences = [
     client: null,
     period: '2022 – 2024',
     tag: null,
+    context: null,
     bullets: [
-      'Web test automation using Selenium WebDriver and Java',
-      'Page Object Model (POM) design pattern implementation',
-      'Integration of automated tests into CI/CD pipelines',
-      'Agile methodology (Scrum)',
+      'Web test automation with Selenium WebDriver and Java',
+      'Page Object Model (POM) design and implementation',
+      'Automated tests integrated into continuous integration pipelines',
+      'Agile delivery with Scrum',
       'Issue tracking, debugging, and task management',
     ],
   },
@@ -56,6 +59,8 @@ const experiences = [
               </>
             )}
           </p>
+
+          {job.context && <p class="job-context">{job.context}</p>}
 
           {job.tag && <span class="tag job-tag">{job.tag}</span>}
 
@@ -124,6 +129,14 @@ const experiences = [
 
   .job-company strong {
     color: var(--color-text);
+  }
+
+  .job-context {
+    margin-top: 8px;
+    max-width: 62ch;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
   }
 
   .job-tag {

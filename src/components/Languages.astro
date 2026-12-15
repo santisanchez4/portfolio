@@ -1,0 +1,57 @@
+---
+const languages = [
+  {
+    name: 'Spanish',
+    detail: 'Native',
+  },
+  {
+    name: 'English',
+    detail: 'Basic 4 (Adults), Instituto Alianza – Completed (certified), CEFR A1',
+  },
+];
+---
+
+<section id="languages" class="section">
+  <div class="container">
+    <h2 class="section-label">Languages</h2>
+
+    <ul class="lang-grid">
+      {languages.map((language) => (
+        <li class="card lang-card">
+          <h3 class="lang-name">{language.name}</h3>
+          <p class="lang-detail">{language.detail}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .lang-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .lang-card {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .lang-name {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .lang-detail {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 768px) {
+    .lang-grid {
+      grid-template-columns: 1fr 1.4fr;
+    }
+  }
+</style>
