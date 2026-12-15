@@ -1,7 +1,23 @@
 ---
 const projects = [
   {
+    title: 'CeliacMap',
+    role: 'Founder & Developer',
+    url: 'https://celiacmap.org',
+    status: 'Live',
+    description:
+      'Live map of verified gluten-free places in Uruguay and Argentina. Built solo: a web platform, plus an Android app in Google Play closed testing (iOS later). A Python multi-agent pipeline discovers venues with Claude Haiku and validates safety with Claude Sonnet. The Leaflet map is hosted on GitHub Pages. Community reports, community ranking, and automated outreach to venues.',
+    tags: ['Python', 'Supabase', 'GitHub Actions', 'Cloudflare'],
+    icon: 'external',
+    linkLabel: 'celiacmap.org',
+    social: {
+      label: '@celiac_map',
+      href: 'https://www.instagram.com/celiac_map/',
+    },
+  },
+  {
     title: 'Warzone Tournaments',
+    role: null,
     url: 'https://warzonetournaments.com',
     status: 'In Development',
     description:
@@ -9,16 +25,7 @@ const projects = [
     tags: ['Astro', 'Playwright', 'TypeScript', 'LATAM'],
     icon: 'external',
     linkLabel: 'warzonetournaments.com',
-  },
-  {
-    title: 'CeliacMap',
-    url: 'https://github.com/santisanchez4',
-    status: 'Personal Project',
-    description:
-      'A resource map for the celiac community in Uruguay. Helps users find gluten-free friendly restaurants, pharmacies, and stores near them.',
-    tags: ['Astro', 'TypeScript', 'Maps', 'Uruguay'],
-    icon: 'github',
-    linkLabel: 'github.com/santisanchez4',
+    social: null,
   },
 ];
 ---
@@ -31,7 +38,10 @@ const projects = [
       {projects.map((project) => (
         <article class="card project-card">
           <div class="project-head">
-            <h3 class="project-title">{project.title}</h3>
+            <div class="project-heading">
+              <h3 class="project-title">{project.title}</h3>
+              {project.role && <p class="project-role">{project.role}</p>}
+            </div>
             <span class="tag project-status">{project.status}</span>
           </div>
 
@@ -43,35 +53,62 @@ const projects = [
             ))}
           </div>
 
-          <a
-            href={project.url}
-            class="project-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {project.icon === 'github' ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .5Z" />
-              </svg>
-            ) : (
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
+          <div class="project-links">
+            <a
+              href={project.url}
+              class="project-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {project.icon === 'github' ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .5Z" />
+                </svg>
+              ) : (
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              )}
+              <span>{project.linkLabel}</span>
+            </a>
+            {project.social && (
+              <a
+                href={project.social.href}
+                class="project-link"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                <span>{project.social.label}</span>
+              </a>
             )}
-            <span>{project.linkLabel}</span>
-          </a>
+          </div>
         </article>
       ))}
     </div>
@@ -98,9 +135,23 @@ const projects = [
     gap: 12px;
   }
 
+  .project-heading {
+    min-width: 0;
+  }
+
   .project-title {
     font-size: 19px;
     font-weight: 600;
+  }
+
+  .project-role {
+    margin-top: 4px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: var(--color-text-muted);
   }
 
   .project-status {
@@ -118,8 +169,14 @@ const projects = [
     margin-top: 16px;
   }
 
-  .project-link {
+  .project-links {
     margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .project-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;

@@ -4,9 +4,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const avatar = `${base}/avatar.png`;
 
 const facts = [
-  { icon: 'pin', text: 'Uruguay' },
-  { icon: 'briefcase', text: 'BOZ IT Staffing -> Intermex Wire Transfer' },
-  { icon: 'badge', text: 'Software Testing Specialist' },
+  { icon: 'pin', text: 'Fray Bentos, Uruguay' },
+  { icon: 'briefcase', text: 'BOZ IT Staffing → Intermex Wire Transfer' },
+  { icon: 'clock', text: '2+ years in current role' },
+  { icon: 'badge', text: 'Software Testing Specialist · BIOS' },
   { icon: 'github', text: 'github.com/santisanchez4', href: 'https://github.com/santisanchez4' },
 ];
 ---
@@ -18,21 +19,26 @@ const facts = [
     <div class="about-grid">
       <div class="about-text">
         <p>
-          I'm a QA Manual &amp; Automation Engineer with 4+ years of experience, currently working
-          at BOZ IT Staffing assigned to Intermex Wire Transfer - a leading fintech for
-          international remittances.
+          I'm a QA Manual &amp; Automation Engineer with 4+ years of experience, focused on
+          quality and continuous improvement. In agile teams I analyze problems, make decisions,
+          and follow through until the objective is met.
         </p>
         <p>
-          I specialize in end-to-end test automation using Playwright and TypeScript, REST API
-          testing with Postman, and CI/CD pipeline management in Azure DevOps.
+          Since April 2024 I have worked at BOZ IT Staffing, assigned to Intermex Wire Transfer
+          — a leading fintech for money transfers to Latin America, the Caribbean, and Africa,
+          with 100,000+ agent locations and 4.5 million customers.
         </p>
         <p>
-          I'm passionate about building maintainable test frameworks that genuinely improve team
-          confidence in deployments.
+          I specialize in end-to-end test automation with Playwright and TypeScript, REST API
+          testing with Postman, and CI/CD pipelines in Azure DevOps. I also run performance
+          tests with k6, validate data in SQL Server, cover mobile and cross-browser testing,
+          and mentor the QA team in API testing.
         </p>
         <p>
-          Beyond the day job, I develop personal projects in web and gaming tech, including a
-          tournament platform for the LATAM Warzone community.
+          Beyond client work, I build personal products, including
+          <a href="https://celiacmap.org" target="_blank" rel="noopener noreferrer">CeliacMap</a>,
+          a live map of verified gluten-free places in Uruguay and Argentina, and a tournament
+          platform for the LATAM Warzone community.
         </p>
       </div>
 
@@ -71,6 +77,12 @@ const facts = [
                       <path d="M12 2 15 8l7 .9-5 4.8 1.2 6.8L12 17.3 5.8 20.5 7 13.7 2 8.9 9 8l3-6Z" />
                     </svg>
                   )}
+                  {fact.icon === 'clock' && (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                  )}
                   {fact.icon === 'github' && (
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .5Z" />
@@ -107,6 +119,11 @@ const facts = [
   .about-text p {
     max-width: 58ch;
     color: var(--color-text);
+  }
+
+  .about-text a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .about-side {
