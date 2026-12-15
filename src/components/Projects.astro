@@ -1,10 +1,13 @@
 ---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const projects = [
   {
     title: 'CeliacMap',
     role: 'Founder & Developer',
     url: 'https://celiacmap.org',
     status: 'Live',
+    logo: `${base}/celiacmap-logo.svg`,
     description:
       'Live map of verified gluten-free places in Uruguay and Argentina. Built solo: a web platform, plus an Android app in Google Play closed testing (iOS later). A Python multi-agent pipeline discovers venues with Claude Haiku and validates safety with Claude Sonnet. The Leaflet map is hosted on GitHub Pages. Community reports, community ranking, and automated outreach to venues.',
     tags: ['Python', 'Supabase', 'GitHub Actions', 'Cloudflare'],
@@ -14,18 +17,6 @@ const projects = [
       label: '@celiac_map',
       href: 'https://www.instagram.com/celiac_map/',
     },
-  },
-  {
-    title: 'Warzone Tournaments',
-    role: null,
-    url: 'https://warzonetournaments.com',
-    status: 'In Development',
-    description:
-      'A tournament platform for the Latin American Warzone community. Features private tournament creation, join flows, and host management. Built with a focus on UI/UX and automated E2E testing.',
-    tags: ['Astro', 'Playwright', 'TypeScript', 'LATAM'],
-    icon: 'external',
-    linkLabel: 'warzonetournaments.com',
-    social: null,
   },
 ];
 ---
@@ -38,6 +29,15 @@ const projects = [
       {projects.map((project) => (
         <article class="card project-card">
           <div class="project-head">
+            {project.logo && (
+              <img
+                class="project-logo"
+                src={project.logo}
+                alt=""
+                width="48"
+                height="48"
+              />
+            )}
             <div class="project-heading">
               <h3 class="project-title">{project.title}</h3>
               {project.role && <p class="project-role">{project.role}</p>}
@@ -131,12 +131,18 @@ const projects = [
   .project-head {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
+  }
+
+  .project-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
   }
 
   .project-heading {
     min-width: 0;
+    flex: 1;
   }
 
   .project-title {
@@ -189,11 +195,5 @@ const projects = [
 
   .project-link:hover {
     color: var(--color-text-muted);
-  }
-
-  @media (min-width: 768px) {
-    .projects-grid {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 </style>
