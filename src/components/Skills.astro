@@ -1,6 +1,6 @@
 ---
 // Brand icons (Simple Icons, monochrome) self-hosted in public/icons/skills/.
-// LambdaTest has no Simple Icons icon in any version, so it falls back to a text monogram below.
+// LambdaTest, Karate, Grok, and Grok Bot have no Simple Icons mark, so they use a text monogram.
 // BASE_URL may or may not carry a trailing slash depending on config — normalize.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const iconBase = `${base}/icons/skills`;
@@ -11,6 +11,8 @@ const groups = [
     skills: [
       { name: 'TypeScript', slug: 'typescript' },
       { name: 'Java', slug: 'java' },
+      { name: 'Python', slug: 'python' },
+      { name: 'HTML', slug: 'html5' },
     ],
   },
   {
@@ -26,16 +28,20 @@ const groups = [
     title: 'API & Performance',
     skills: [
       { name: 'Postman', slug: 'postman' },
+      { name: 'Karate', slug: null, mono: 'Ka' },
       { name: 'k6', slug: 'k6' },
+      { name: 'JMeter', slug: 'apachejmeter' },
     ],
   },
   {
     title: 'Platforms & Tools',
     skills: [
       { name: 'SQL Server', slug: 'microsoftsqlserver' },
+      { name: 'Supabase', slug: 'supabase' },
       { name: 'Azure DevOps', slug: 'azuredevops' },
       { name: 'GitHub', slug: 'github' },
       { name: 'Visual Studio Code', slug: 'visualstudiocode' },
+      { name: 'Cursor', slug: 'cursor' },
     ],
   },
   {
@@ -53,6 +59,8 @@ const groups = [
       { name: 'Gemini', slug: 'googlegemini' },
       { name: 'DeepSeek', slug: 'deepseek' },
       { name: 'Ollama', slug: 'ollama' },
+      { name: 'Grok', slug: null, mono: 'G' },
+      { name: 'Grok Bot', slug: null, mono: 'GB' },
     ],
   },
 ];
